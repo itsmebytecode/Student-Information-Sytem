@@ -6,6 +6,77 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    /* ── Enterprise design tokens ───────────────────────── */
+    --color-ent-bg: #09090b;
+    --color-ent-surface: #111113;
+    --color-ent-surface-2: #18181b;
+    --color-ent-border: #27272a;
+    --color-ent-text: #fafafa;
+    --color-ent-muted: #a1a1aa;
+    --color-ent-primary: #0C5CAB;
+    --color-ent-primary-h: #1a6fc4;
+    --color-ent-primary-text: #60a5fa;
+    --color-ent-success: #10b981;
+    --color-ent-warning: #f59e0b;
+    --color-ent-danger: #ef4444;
+    --color-ent-accent: #818cf8;
+
+    /* ── Typography ─────────────────────────────────────── */
+    --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+
+    html,
+    body {
+        background-color: var(--color-ent-bg);
+        color: var(--color-ent-text);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    * {
+        transition-property: color, background-color, border-color, opacity, box-shadow;
+        transition-duration: 150ms;
+        transition-timing-function: ease-in-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            transition-duration: 1ms !important;
+            animation-duration: 1ms !important;
+        }
+    }
+
+    :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+        outline: 2px solid var(--color-ent-primary);
+        outline-offset: 2px;
+    }
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    html,
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    .print-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: white !important;
+    }
+
+    .print-container * {
+        background: transparent !important;
+        color: #09090b !important;
+        border-color: #d4d4d8 !important;
+    }
 }
